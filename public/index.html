@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>MMM-RSSFeed</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="ticker.css">
+	<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+	<header class="top">
+		<h1 data-i18n="PAGE_TITLE"></h1>
+		<div class="top-controls">
+			<label id="instance-picker" hidden><span data-i18n="INSTANCE"></span> <select id="instance"></select></label>
+			<label><span data-i18n="PAGE_LANGUAGE"></span> <select id="page-language"></select></label>
+		</div>
+	</header>
+
+	<main id="main" hidden>
+		<section class="mirror" aria-labelledby="preview-title">
+			<h2 id="preview-title" data-i18n="PREVIEW"></h2>
+			<div id="preview"></div>
+		</section>
+
+		<form id="form" novalidate>
+			<p class="origin"><span id="origin"></span> <button type="button" class="link" id="reset" data-i18n="RESET"></button></p>
+
+			<section class="card">
+				<h2 data-i18n="SECTION_FEEDS"></h2>
+				<p id="feeds-empty" class="hint" data-i18n="FEED_EMPTY"></p>
+				<ol id="feeds"></ol>
+				<button type="button" id="add-feed" data-i18n="FEED_ADD"></button>
+			</section>
+
+			<section class="card"><h2 data-i18n="SECTION_IMAGES"></h2><div class="grid" id="fields-images"></div></section>
+			<section class="card"><h2 data-i18n="SECTION_APPEARANCE"></h2><div class="grid" id="fields-appearance"></div></section>
+			<section class="card"><h2 data-i18n="SECTION_CONTENT"></h2><div class="grid" id="fields-content"></div></section>
+		</form>
+	</main>
+
+	<p id="notice" class="notice" role="alert" hidden></p>
+
+	<footer class="savebar" id="savebar" hidden>
+		<span id="message" role="status"></span>
+		<button type="button" id="discard" data-i18n="DISCARD"></button>
+		<button type="submit" form="form" class="primary" id="save" data-i18n="SAVE"></button>
+	</footer>
+
+	<template id="feed-template">
+		<li class="feed">
+			<label class="feed-enabled"><input type="checkbox" name="enabled"><span class="sr-only" data-i18n="FEED_ENABLED"></span></label>
+			<div class="feed-fields">
+				<label class="field feed-url"><span data-i18n="FEED_URL"></span><input type="url" name="url" placeholder="https://" autocomplete="off" spellcheck="false"></label>
+				<label class="field feed-title"><span data-i18n="FEED_TITLE"></span><input type="text" name="title" maxlength="100" data-i18n-placeholder="FEED_TITLE_HINT"></label>
+				<label class="field feed-max"><span data-i18n="FEED_MAX"></span><input type="number" name="maxItems" min="1" max="100" data-i18n-placeholder="FEED_MAX_HINT"></label>
+				<div class="field feed-color">
+					<span data-i18n="FEED_COLOR"></span>
+					<span class="color-pair">
+						<input type="checkbox" name="customColor" data-i18n-label="FEED_COLOR_CUSTOM">
+						<input type="color" name="color" data-i18n-label="FEED_COLOR">
+					</span>
+				</div>
+			</div>
+			<p class="feed-status" role="status"></p>
+			<div class="feed-actions">
+				<button type="button" data-action="test" data-i18n="FEED_TEST"></button>
+				<button type="button" data-action="up" data-i18n-label="FEED_UP">↑</button>
+				<button type="button" data-action="down" data-i18n-label="FEED_DOWN">↓</button>
+				<button type="button" data-action="remove" data-i18n="FEED_REMOVE"></button>
+			</div>
+		</li>
+	</template>
+
+	<script src="ticker.js"></script>
+	<script src="admin.js"></script>
+</body>
+</html>

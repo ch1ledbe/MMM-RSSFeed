@@ -1,0 +1,25 @@
+{
+  "name": "mmm-rssfeed",
+  "version": "1.0.0",
+  "description": "MagicMirror² news ticker for multiple RSS/Atom feeds with pictures, a web configuration page and multiple languages",
+  "main": "MMM-RSSFeed.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "MagicMirror",
+    "rss",
+    "atom",
+    "news",
+    "ticker"
+  ],
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "html-entities": "^2.6.1"
+  }
+}

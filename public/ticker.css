@@ -1,0 +1,117 @@
+.rssfeed {
+	--rssfeed-gap: 1.6em;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100vw;
+	overflow: hidden;
+	direction: ltr;
+	font-size: var(--rssfeed-font-size, 24px);
+	line-height: 1.3;
+	text-align: start;
+	color: var(--color-text-bright, #fff);
+}
+
+/* Corner and centre regions shrink to their content, so they need a width of their own. */
+.rssfeed-compact {
+	width: 400px;
+}
+
+.rssfeed-message {
+	color: var(--color-text-dimmed, #999);
+	font-size: 0.8em;
+}
+
+.rssfeed-track {
+	display: flex;
+	width: max-content;
+	will-change: transform;
+}
+
+.rssfeed-group {
+	display: flex;
+	flex: none;
+	align-items: center;
+}
+
+.rssfeed-item {
+	display: flex;
+	align-items: center;
+	gap: 0.7em;
+}
+
+.rssfeed[data-image="right"] .rssfeed-item {
+	flex-direction: row-reverse;
+}
+
+.rssfeed[data-image="top"] .rssfeed-item {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.4em;
+}
+
+.rssfeed[data-image="bottom"] .rssfeed-item {
+	flex-direction: column-reverse;
+	align-items: flex-start;
+	gap: 0.4em;
+}
+
+.rssfeed[data-mode="scroll"] .rssfeed-item {
+	flex: none;
+	margin-right: var(--rssfeed-gap);
+	padding-right: var(--rssfeed-gap);
+	border-right: 1px solid var(--color-text-dimmed, #666);
+}
+
+.rssfeed[data-mode="scroll"] .rssfeed-text {
+	white-space: nowrap;
+}
+
+.rssfeed[data-mode="scroll"]:is([data-image="top"], [data-image="bottom"]) .rssfeed-text {
+	width: max(var(--rssfeed-image-width), 12em);
+	white-space: normal;
+}
+
+.rssfeed[data-mode="scroll"]:is([data-image="top"], [data-image="bottom"]) .rssfeed-group {
+	align-items: flex-start;
+}
+
+.rssfeed-picture {
+	flex: none;
+	width: var(--rssfeed-image-width);
+	max-width: 100%;
+	height: var(--rssfeed-image-height);
+}
+
+.rssfeed-picture img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: var(--rssfeed-image-fit);
+	border-radius: var(--rssfeed-image-radius);
+}
+
+.rssfeed-grayscale img {
+	filter: grayscale(1);
+}
+
+.rssfeed-text {
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+.rssfeed-meta {
+	display: flex;
+	gap: 0.8em;
+	font-size: 0.65em;
+	color: var(--color-text-dimmed, #999);
+}
+
+.rssfeed-source {
+	font-weight: 700;
+	color: var(--color-text, #ccc);
+}
+
+.rssfeed-description {
+	font-size: 0.75em;
+	color: var(--color-text, #aaa);
+}
