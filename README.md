@@ -1,6 +1,10 @@
 # MMM-RSSFeed
 
-A news ticker for [MagicMirror²](https://magicmirror.builders) that combines any number of RSS and Atom feeds.
+A news ticker for [MagicMirror²](https://magicmirror.builders) that combines multiple RSS and Atom feeds.
+
+![Mirror with a scrolling ticker at the bottom and a single headline with a large picture in the corner](docs/mirror.png)
+
+*Two tickers at once: scrolling in `bottom_bar`, and one headline at a time in `top_right` (demo news).*
 
 - **Several sources** in one ticker, each with its own name, colour and number of headlines
 - **Text and pictures**: picture on/off, position, width, height, fit, rounded corners, black and white
@@ -37,6 +41,12 @@ You can also leave `config` out and add the feeds on the web page.
 ## Configuration page
 
 Open `http://<address of the mirror>:8080/MMM-RSSFeed/`.
+
+![Configuration page with a live preview and the list of feeds](docs/config-feeds.png)
+
+The preview at the top follows every change before you save it:
+
+![Settings for pictures, text and movement](docs/config-pictures.png)
 
 To open it from another device, MagicMirror itself must accept that device. In `config.js`:
 
